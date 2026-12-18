@@ -260,7 +260,7 @@ npm run dev
 
 ### Vercel and Render Deployment
 
-The repository includes a Render Blueprint at `render.yaml` for the backend, OCR service, and disease-model service. The Vercel API function proxies application requests to Render on the same origin, so browser login cookies work without cross-site cookie dependencies. Prescription image uploads go directly from the browser to the OCR service.
+The repository includes a Render Blueprint at `render.yaml` for the backend, OCR service, and disease-model service. Vercel rewrites `/api/*` requests to the Render backend while keeping the browser request same-origin, so login cookies work without cross-site cookie dependencies. Prescription image uploads go directly from the browser to the OCR service.
 
 #### 1) Create the Vercel project and deploy the frontend first
 
@@ -276,9 +276,9 @@ The repository includes a Render Blueprint at `render.yaml` for the backend, OCR
 
 #### 3) Connect and redeploy Vercel
 
-1. Add `BACKEND_URL` in Vercel as a server-side environment variable containing the public Render backend URL, with no trailing slash or `/api`.
+1. If your Render backend URL differs from `https://caresentryai-backend.onrender.com`, update the `/api/:path*` rewrite destination in `frontend/vercel.json`.
 2. Add `VITE_OCR_BASE_URL` as a Vite environment variable containing the public Render OCR service URL, with no trailing slash.
-3. Do not set `VITE_API_BASE_URL` or `VITE_BACKEND_URL` in Vercel. Production API requests use the same-origin proxy at `/api`.
+3. Do not set `VITE_API_BASE_URL` or `VITE_BACKEND_URL` in Vercel. Production API requests use the same-origin rewrite at `/api`.
 4. If you use a custom Vercel domain, add it to the OCR service's `CORS_ORIGIN` value and redeploy that service.
 5. Redeploy Vercel, then test login, a prescription scan, schedule creation, and disease prediction. Check the Render backend's `/health` endpoint if an API request fails.
 
