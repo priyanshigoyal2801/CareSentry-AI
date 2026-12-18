@@ -27,6 +27,16 @@ const userSchema=new mongoose.Schema({
     },
 },{timestamps: true});
 
+// ============================================
+// INDEXES FOR MONGODB EVALUATION
+// ============================================
+
+// Single field indexes for faster queries
+userSchema.index({ email: 1 });
+
+// Compound index: search by username and creation date
+userSchema.index({ username: 1, createdAt: -1 });
+
 userSchema.pre('save',async function(next){
     if(!this.isModified("password")){
         next();
@@ -48,7 +58,9 @@ userSchema.methods.setUser=async function(){
         email: this.email
     }
 
-    return jwt.sign(payload,"sankalp");
+    const secret = process.env.ACCESS_TOKEN_SECRET || "sankalp";
+    const expiresIn = process.env.ACCESS_TOKEN_EXPIRY || "1d";
+    return jwt.sign(payload, secret, { expiresIn });
 }
 
 export const User=mongoose.model('User',userSchema);
