@@ -2,7 +2,7 @@
 
 # 🩺 CareSentry AI
 
-<a href="https://care-sentry-ai.vercel.app/">
+<a href="https://caresentry.priyanshi.me/">
 	<img src="https://img.shields.io/badge/CareSentry%20AI-Digital%20Health%20Companion-6366f1?style=for-the-badge" alt="CareSentry AI" />
 </a>
 
@@ -26,7 +26,7 @@
 
 CareSentry AI is an intelligent health management platform designed to assist users with **medication reminders**, **quick symptom guidance**, and **AI-powered analysis** for minor health issues. Built with a focus on accessibility and reliability, it serves as a digital health companion for individuals and caregivers alike.
 
-**Deployed Link:** https://care-sentry-ai.vercel.app/
+**Deployed Link:** https://caresentry.priyanshi.me/
 
 ---
 
