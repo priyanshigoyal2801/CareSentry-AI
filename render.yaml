@@ -1,0 +1,57 @@
+services:
+  - type: web
+    name: caresentry-ai-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: PUPPETEER_SKIP_DOWNLOAD=true npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ACCESS_TOKEN_SECRET
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRY
+        value: 1d
+      - key: CORS_ORIGIN
+        value: https://care-sentry-ai.vercel.app
+      - key: MONGO_URI_ATLAS
+        sync: false
+      - key: DISEASE_MODEL_BASE
+        fromService:
+          type: web
+          name: caresentry-ai-disease-model
+          envVarKey: RENDER_EXTERNAL_URL
+
+  - type: web
+    name: caresentry-ai-ocr
+    runtime: python
+    plan: free
+    rootDir: ml
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT test_server_pythonic:app
+    healthCheckPath: /
+    envVars:
+      - key: CORS_ORIGIN
+        value: https://care-sentry-ai.vercel.app
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.12.8
+
+  - type: web
+    name: caresentry-ai-disease-model
+    runtime: python
+    plan: free
+    rootDir: disease_model
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /
+    envVars:
+      - key: CORS_ORIGIN
+        value: https://care-sentry-ai.vercel.app
+      - key: MODEL_URL
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.12.8

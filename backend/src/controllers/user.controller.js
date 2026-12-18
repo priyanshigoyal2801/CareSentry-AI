@@ -36,7 +36,8 @@ const login = async (req, res) => {
   res.cookie("accessToken", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV==="production",
-      sameSite: process.env.NODE_ENV==="production"?"None":"Lax",
+      sameSite: "Lax",
+      path: "/",
       maxAge: 24*60*60*1000
   });
   // sanitize user before sending to client
@@ -73,7 +74,8 @@ const logout = async (req, res) => {
   res.clearCookie("accessToken",{
         httpOnly: true,
         secure: process.env.NODE_ENV==="production",
-        sameSite: process.env.NODE_ENV==="production"?"None":"Lax",
+        sameSite: "Lax",
+        path: "/",
   });
   res.json({ status: 200, message: "User logged out successfully" });
 };
