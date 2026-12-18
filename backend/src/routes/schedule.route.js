@@ -5,7 +5,7 @@ import { createTelegramSchedules } from "../controllers/telegram.controller.js";
 const router = Router();
 
 // Telegram-only schedule creation
-router.post("/schedules", createTelegramSchedules);
+router.post("/schedules", authenticate, createTelegramSchedules);
 
 
 export default router;
